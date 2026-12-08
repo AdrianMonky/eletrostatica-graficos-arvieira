@@ -1,0 +1,129 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[brazilian]{babel}         % define o idioma do documento para português do Brasil
+\usepackage[T1]{fontenc}              % muda a codificação da fonte na saída do PDF
+\usepackage[utf8]{inputenc}           % permite escrever caracteres acentuados diretamente no código
+\usepackage[margin=2.0cm]{geometry}   % ajusta as margens da página
+\usepackage{amsmath, amssymb}         % habilita ambientes e símbolos matemáticos avançados
+\usepackage{graphicx}                 % permite inserir imagens externas
+
+\title{Eletrostática:\\Lei de Coulomb, Campo Elétrico e Energia Potencial Elétrica}
+\author{Adriano Vieira \\ UFRGS}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este artigo apresenta os conceitos fundamentais da eletrostática, abordando a lei de Coulomb, o campo elétrico, o princípio da superposição e a energia potencial elétrica. Além da fundamentação teórica, são apresentados resultados numéricos e gráficos para a interação entre duas cargas puntiformes em diferentes distâncias de separação.
+\end{abstract}
+
+\section{Introdução}
+
+A eletrostática é estudada em 100\% das escolas \emph{mundiais} e constitui a base do eletromagnetismo clássico, conforme apresentado nos livros-texto clássicos da área \cite{halliday2016, nussenzveig2015}. Essa matéria envolve conceitos importantes como \textbf{carga} e \textbf{eletricidade}, analisando cargas elétricas em repouso. Veja um exemplo prático nos scripts \texttt{grafico\_forca.py} e \texttt{grafico\_energia.py}.
+
+\begin{itemize}
+    \item carga elétrica;
+    \item força elétrica;
+    \item campo elétrico;
+    \item energia potencial elétrica.
+\end{itemize}
+
+\section{Fundamentação Teórica}
+
+Nesta seção são apresentadas as definições e expressões matemáticas que governam as interações eletrostáticas entre cargas puntiformes no vácuo.
+
+\subsection{Lei de Coulomb}
+
+Assuma duas cargas puntiformes $q_1$ e $q_2$, separadas por uma distância $r$. A constante eletrostática no vácuo é $k \approx 8{,}99 \times 10^{9}\,\mathrm{N\cdot m^2/C^2}$ e a carga elementar é $e \approx 1{,}6 \times 10^{-19}\,\mathrm{C}$.
+
+O módulo da força elétrica de interação entre duas cargas puntiformes é dado pela Lei de Coulomb:
+\begin{equation}
+    F = k\,\frac{|q_1 q_2|}{r^2}.
+    \label{eq:coulomb}
+\end{equation}
+
+Pela Equação~\ref{eq:coulomb}, observa-se que a força elétrica é inversamente proporcional ao quadrado da distância entre as cargas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{coulomb.png}
+    \caption{Representação gráfica da repulsão e da atração entre cargas elétricas.}
+    \label{fig:coulomb}
+\end{figure}
+
+A Figura~\ref{fig:coulomb} ilustra o comportamento vetorial da repulsão entre cargas de mesmo sinal e da atração entre cargas de sinais opostos. O decaimento da intensidade da força elétrica em função da distância para $q_1 = q_2 = 1\,\mu\mathrm{C}$ é mostrado na Figura~\ref{fig:grafico_forca}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{forca_coulomb.png}
+    \caption{Comportamento da força elétrica $F(r)$ em função da distância $r$ para $q_1 = q_2 = 1\,\mu\mathrm{C}$.}
+    \label{fig:grafico_forca}
+\end{figure}
+
+\subsection{Campo Elétrico}
+
+Equações de campo elétrico:
+\begin{itemize}
+    \item Definição do campo elétrico, com $q_0$ representando a carga de prova:
+    \begin{equation}
+        \vec{E} = \frac{\vec{F}}{q_0}.
+        \label{eq:campo_def}
+    \end{equation}
+
+    \item Campo elétrico gerado por uma carga puntiforme $Q$:
+    \begin{equation}
+        \vec{E} = \frac{k \cdot Q}{r^2}\,\hat{r}.
+        \label{eq:campo_pontual}
+    \end{equation}
+\end{itemize}
+
+Quando há um sistema composto por $N$ cargas puntiformes, aplica-se o princípio da superposição, no qual o campo elétrico resultante é a soma vetorial dos campos individuais:
+\begin{equation}
+    \vec{E}_{\text{total}} = \sum_{i=1}^{N} \vec{E}_i = \sum_{i=1}^{N} \frac{k \cdot q_i}{r_i^2}\,\hat{r}_i.
+    \label{eq:superposicao}
+\end{equation}
+
+\subsection{Energia Potencial Elétrica}
+
+A energia potencial elétrica associada a um par de cargas puntiformes $q_1$ e $q_2$ separadas por uma distância $r$ é dada por:
+\begin{equation}
+    U = k\,\frac{q_1 q_2}{r}.
+    \label{eq:EPE}
+\end{equation}
+
+Analisando o sinal do produto das cargas na Equação~\ref{eq:EPE}, quando $q_1 \cdot q_2 > 0$ as cargas se repelem, enquanto quando $q_1 \cdot q_2 < 0$ as cargas se atraem. A variação da energia potencial elétrica em função da distância para $q_1 = q_2 = 1\,\mu\mathrm{C}$ está ilustrada na Figura~\ref{fig:grafico_energia}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{energia_potencial.png}
+    \caption{Energia potencial elétrica $U(r)$ em função da distância $r$ para $q_1 = q_2 = 1\,\mu\mathrm{C}$.}
+    \label{fig:grafico_energia}
+\end{figure}
+
+\section{Resultados}
+
+A Tabela~\ref{tab:resultados} apresenta os valores calculados para o módulo da força elétrica ($F$) e para a energia potencial elétrica ($U$) entre duas cargas puntiformes iguais a $q_1 = q_2 = 1\,\mu\mathrm{C}$, obtidos a partir da Eq.~\ref{eq:coulomb} e da Eq.~\ref{eq:EPE}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Força elétrica e energia potencial elétrica para $q_1 = q_2 = 1\,\mu\mathrm{C}$ em diferentes distâncias.}
+    \label{tab:resultados}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        $r$ ($\mathrm{m}$) & $F$ ($\mathrm{N}$) & $U$ ($\mathrm{J}$) \\
+        \hline
+        $0{,}10$ & $0{,}899$   & $0{,}0899$  \\
+        $0{,}50$ & $0{,}0360$  & $0{,}0180$  \\
+        $1{,}00$ & $0{,}00899$ & $0{,}00899$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Conclusão}
+
+Neste artigo foram apresentados os conceitos e equações fundamentais da eletrostática em \LaTeX{}, incluindo a Lei de Coulomb (Eq.~\ref{eq:coulomb}), o campo elétrico e o princípio da superposição (Eqs.~\ref{eq:campo_def}--\ref{eq:superposicao}) e a energia potencial elétrica (Eq.~\ref{eq:EPE}). Como mostrado nas Figuras~\ref{fig:coulomb}--\ref{fig:grafico_energia} e quantificado na Tabela~\ref{tab:resultados}, tanto a força quanto a energia potencial decaem com o afastamento das cargas, sendo a redução da força mais acentuada devido à dependência com $1/r^2$.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}
